@@ -19,6 +19,26 @@ Raster images are retained only for photographs or complex illustrations. They m
 - Minimum-semantic-unit raster asset policy
 - Actual PPTX rendering and overflow validation
 
+## Example
+
+The following three-slide quadruped embodied-intelligence report was generated with inticore-pptx. These images are renders of the final PowerPoint file, not full-slide background images.
+
+### 01 — Cover
+
+![Quadruped embodied intelligence cover](examples/quadruped-embodied-intelligence/slide-01-cover.png)
+
+### 02 — Seven-layer system architecture
+
+![Seven-layer quadruped embodied intelligence architecture](examples/quadruped-embodied-intelligence/slide-02-architecture.png)
+
+### 03 — Technology evolution
+
+![Quadruped embodied intelligence technology evolution](examples/quadruped-embodied-intelligence/slide-03-evolution.png)
+
+[Download the native editable PPTX](examples/quadruped-embodied-intelligence/quadruped-embodied-intelligence-editable.pptx)
+
+In the downloadable file, text, cards, timelines, borders, connectors, and labels are native PowerPoint objects. The complex line illustrations are retained as independent minimum-semantic-unit assets rather than one composite image strip.
+
 ## Installation
 
 Clone the repository and copy the contained skill folder into your Codex skills directory:
