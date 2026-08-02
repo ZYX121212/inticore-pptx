@@ -1,0 +1,4 @@
+interface:
+  display_name: "Inticore PPTX"
+  short_description: "先生成并确认视觉蓝图，再1:1重建为原生可编辑PPTX"
+  default_prompt: "Use $inticore-pptx to create and approve full-slide ImageGen blueprints, freeze them, and rebuild them as native editable PPTX slides."
