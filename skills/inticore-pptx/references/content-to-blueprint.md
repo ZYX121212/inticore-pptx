@@ -4,7 +4,7 @@ Use this protocol only when the user has content but no approved slide image. Th
 
 ## 1. Build the content lock
 
-Before ImageGen, record the exact content that must survive reconstruction:
+Before blueprint generation, record the exact content that must survive reconstruction:
 
 - slide number and role;
 - title, subtitle, body copy, labels, captions, footnotes, sources, and page number;
@@ -14,9 +14,9 @@ Before ImageGen, record the exact content that must survive reconstruction:
 - items that may be visually abbreviated in the blueprint but must be complete in PPTX;
 - unresolved or illegible content that requires the user rather than invention.
 
-Store this as UTF-8 JSON or Markdown under the temporary build directory. Treat the user's wording and supplied facts as immutable. ImageGen is not a source of truth.
+Store this as UTF-8 JSON or Markdown under the temporary build directory. Treat the user's wording and supplied facts as immutable. Generated imagery is not a source of truth.
 
-Before finalizing a title that Codex authored, read and apply `slide-title-system.md`. Use a direct topic title such as `市场分析`, `用户痛点`, or `市场规模与发展趋势`. Move the page's judgment or conclusion into the subtitle, chart title, key metric, or insight box. Once the title enters the content lock, preserve it exactly.
+Before finalizing an agent-authored title, read and apply `slide-title-system.md`. Use a direct topic title such as `市场分析`, `用户痛点`, or `市场规模与发展趋势`. Move the page's judgment or conclusion into the subtitle, chart title, key metric, or insight box. Once the title enters the content lock, preserve it exactly.
 
 ## 2. Choose the visual-direction path
 
@@ -35,7 +35,7 @@ Change more than color. Vary grid, hierarchy, visual weight, chart language, sur
 
 Show each prototype as a separate full-size image in the conversation. A contact sheet, file list, HTML page, URL, or text description does not satisfy the selection gate. Stop and ask the user to select or revise a direction.
 
-Before prompting ImageGen, read `visual-enhancement-system.md`. Select only the chart treatments and background-atmosphere devices that materially support the page. These are design options, not mandatory decorations. Route A remains fidelity-first: never introduce them when directly reconstructing a supplied image unless the user explicitly asks for redesign.
+Before prompting the selected blueprint generator, read `visual-enhancement-system.md`. Select only the chart treatments and background-atmosphere devices that materially support the page. These are design options, not mandatory decorations. Route A remains fidelity-first: never introduce them when directly reconstructing a supplied image unless the user explicitly asks for redesign.
 
 ## 3. Lock the selected visual system
 
@@ -57,9 +57,9 @@ Record:
 
 Do not allow later pages to drift to another palette, grid, icon language, chart language, or surface system.
 
-## 4. Construct each ImageGen prompt
+## 4. Construct each blueprint prompt
 
-Use the built-in ImageGen tool through the ImageGen skill. Generate a complete full-slide bitmap, not a wireframe or component collage. Use one call per slide or per revision.
+Use the blueprint capability selected by the runtime adapter. Generate a complete full-slide bitmap, not a wireframe or component collage. Use one generation per slide or per revision. If no image generator exists, use the portable SVG/HTML/PPTX composition fallback and render it as a full-slide PNG.
 
 Use this prompt scaffold and omit irrelevant fields:
 
@@ -84,7 +84,7 @@ Constraints: one slide only; preserve all required components and information de
 Avoid: generic dashboard cards, low-fidelity wireframe, HTML screenshot appearance, random English, tiny decorative pseudo-text, excessive rounded cards, unrelated imagery
 ```
 
-Quote important strings and numbers verbatim. ImageGen text may still be imperfect; assess it only for approximate text length, wrapping, placement, hierarchy, and visual balance. The frozen content lock remains authoritative.
+Quote important strings and numbers verbatim. Generated text may still be imperfect; assess it only for approximate text length, wrapping, placement, hierarchy, and visual balance. The frozen content lock remains authoritative.
 
 ## 5. Evaluate each generated blueprint
 
@@ -121,7 +121,7 @@ After explicit approval:
 
 - copy the approved images into the temporary project workspace;
 - create a frozen handoff manifest with SHA-256 hashes;
-- do not run ImageGen again during reconstruction;
+- do not run the blueprint generator again during reconstruction;
 - do not alter layout, palette, component type, or content hierarchy in the PPTX stage;
 - if a design change is requested, version the blueprint, regain approval, and refreeze.
 

@@ -1,6 +1,6 @@
 # Blueprint freeze and reconstruction handoff
 
-Use this protocol after the user explicitly approves ImageGen blueprints.
+Use this protocol after the user explicitly approves generated blueprints.
 
 ## Required package
 
@@ -12,7 +12,7 @@ Create one manifest containing:
 - locked visual-system summary;
 - one entry per slide with blueprint path and SHA-256;
 - content-lock path and SHA-256;
-- final ImageGen prompt or prompt-record path;
+- final blueprint prompt or prompt-record path;
 - component inventory;
 - editable text regions;
 - native table/chart/shape/connector requirements;
@@ -58,7 +58,7 @@ Use sources in this order:
 3. locked visual-system record for repeated styles and cross-slide consistency;
 4. user feedback issued after approval, but only after versioning and refreezing when it changes design.
 
-Never copy misspelled or distorted ImageGen text into the PPTX. Never use ambiguity in the blueprint to delete content present in the content lock.
+Never copy misspelled or distorted generated text into the PPTX. Never use ambiguity in the blueprint to delete content present in the content lock.
 
 ## Raster admission
 

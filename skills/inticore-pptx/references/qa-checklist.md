@@ -5,7 +5,7 @@
 - Every slide has a complete 16:9 blueprint displayed to and explicitly approved by the user.
 - The frozen manifest has `approval_status: "approved"` and each blueprint/content-lock SHA-256 matches the files used for reconstruction.
 - The PPTX stage did not regenerate, reinterpret, simplify, or redesign an approved blueprint.
-- Exact copy, figures, units, table values, chart values, labels, and sources come from the frozen content lock rather than ImageGen text.
+- Exact copy, figures, units, table values, chart values, labels, and sources come from the frozen content lock rather than generated-image text.
 - Every P0/P1 visible element is registered and checked against its blueprint bounding box.
 - Every P0/P1 element has a resolved native-feasibility class; no `contract_conflict` remains and every `native_renderer_risk` has an authoritative-renderer proof.
 - Any post-approval design change created a new blueprint version and received renewed approval.
@@ -36,7 +36,7 @@
 - For 1:1/100% requests, every slide's actual PPTX render has the same pixel dimensions as its frozen reference and passes strict comparison with `changed_pixels = 0`, `changed_pct = 0`, `mae = 0`, and `max_channel_delta = 0`.
 - Neither the reference nor authoritative render was resized, resampled, screenshot-scaled, cropped, or padded for the passing comparison.
 - A per-slide diff ledger and diff image were produced; no montage, average score, SSIM score, or visual judgment was used as the final acceptance gate.
-- The render used for the passing comparison came from the exported PPTX under the fixed renderer contract, not from artifact-tool preview.
+- The render used for the passing comparison came from the exported PPTX under the fixed renderer contract, not from an authoring-backend preview.
 - No full-slide or full-region reference raster was used to manufacture a passing pixel result.
 - Slide aspect ratio matches the source.
 - Major regions, margins, columns, rows, and baselines align with the source.

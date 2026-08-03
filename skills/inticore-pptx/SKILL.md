@@ -1,6 +1,6 @@
 ---
 name: inticore-pptx
-description: Generate a user-approved full-slide visual blueprint with ImageGen and then recreate it, or directly recreate a supplied PNG/JPG/WebP/screenshot, as a native editable PowerPoint PPTX. Use for 内容先出视觉稿再做PPT, ImageGen设计稿转PPT, 图片转PPT, 截图转PPT, 1:1重制PPT, 100%像素级还原, 零差异PPT, 原生可编辑PPT, editable PPTX, or when the user rejects a full-slide background image. Preserve approved wording, layout, dimensions, colors, hierarchy, tables, timelines, diagrams, borders, icons, people information, and photographic assets. For pixel-perfect requests, freeze the renderer contract and require the actual PPTX render to pass a strict per-slide zero-pixel-difference comparison without embedding the full reference image.
+description: Generate a user-approved full-slide visual blueprint and recreate it, or directly recreate a supplied PNG/JPG/WebP/screenshot, as a native editable PowerPoint PPTX across Codex, Claude Code, WorkBuddy, Cursor, Gemini CLI, OpenCode, and other filesystem-based agents. Use for 内容先出视觉稿再做PPT, 图片转PPT, 截图转PPT, 1:1重制PPT, 100%像素级还原, 零差异PPT, 原生可编辑PPT, editable PPTX, or when the user rejects a full-slide background image. Preserve approved wording, layout, dimensions, colors, hierarchy, tables, timelines, diagrams, borders, icons, people information, and photographic assets. For pixel-perfect requests, freeze the renderer contract and require the actual PPTX render to pass a strict per-slide zero-pixel-difference comparison without embedding the full reference image.
 ---
 
 # Inticore PPTX
@@ -12,13 +12,15 @@ Create or accept a full-slide visual reference, freeze it after user approval, a
 Choose exactly one entry route:
 
 - **Route A — supplied image:** The user already supplied a slide image or screenshot. Treat it as the approved reference and begin reconstruction unless the user asks to redesign it.
-- **Route B — content to blueprint:** The user supplied content, documents, notes, data, or a concept but no approved slide image. Use the ImageGen skill to create full-slide visual blueprints, obtain explicit user approval, freeze the approved blueprints, and only then begin reconstruction.
+- **Route B — content to blueprint:** The user supplied content, documents, notes, data, or a concept but no approved slide image. Use the runtime's available image-generation capability or the portable blueprint fallback to create full-slide visual blueprints, obtain explicit user approval, freeze the approved blueprints, and only then begin reconstruction.
 
 For Route B, read [references/content-to-blueprint.md](references/content-to-blueprint.md), [references/slide-title-system.md](references/slide-title-system.md), and [references/visual-enhancement-system.md](references/visual-enhancement-system.md) completely before generating any image. After approval, read [references/blueprint-freeze-and-handoff.md](references/blueprint-freeze-and-handoff.md) completely before creating the PPTX. Use the bundled prompts, visual-direction system, approval gates, and handoff records as the complete blueprint workflow.
 
-## Required companion workflow
+## Bootstrap the runtime
 
-Use the available Presentations skill for every PPTX task. Read its complete instructions and required artifact-tool documentation before creating files. Follow its export, speaker-note, render, inspection, and overflow-testing requirements.
+Before creating files, run `python3 scripts/detect_runtime.py --host <known-host> --json` from this Skill directory and read [references/runtime-selection.md](references/runtime-selection.md) completely. Use `--host auto` only when the active host is genuinely unknown. Then read exactly the matching adapter: [references/runtime-codex.md](references/runtime-codex.md), [references/runtime-workbuddy.md](references/runtime-workbuddy.md), [references/runtime-claude-code.md](references/runtime-claude-code.md), or [references/runtime-portable.md](references/runtime-portable.md).
+
+Prefer a host-provided presentation capability when it can satisfy the native-editability and renderer contract. Read that capability's complete instructions before authoring. Otherwise use the portable PptxGenJS toolchain. Freeze the selected authoring backend, renderer, versions, fonts, color mode, and output dimensions in the task ledger; never switch them silently during pixel comparison.
 
 ## Non-negotiable contract
 
@@ -34,12 +36,12 @@ Use the available Presentations skill for every PPTX task. Read its complete ins
 - Crop raster assets tightly from the source so they do not contain unrelated text, lines, icons, or neighboring panels.
 - Match the source aspect ratio, positions, sizes, colors, alignment, layering, and whitespace exactly. “Visually close,” a high similarity score, or a small average error is not completion.
 - In pixel-perfect mode, the frozen reference is immutable ground truth. The only passing result is an actual PPTX render with the same pixel dimensions, `changed_pixels = 0`, and `max_channel_delta = 0` after the declared renderer and color-mode normalization. Never claim “100%,” “zero difference,” or “pixel-perfect” when these conditions are not met.
-- The artifact-tool preview is diagnostic only. The render produced from the exported PPTX is authoritative for acceptance.
+- Any authoring-backend preview is diagnostic only. The render produced from the exported PPTX by the frozen renderer is authoritative for acceptance.
 - Never obtain a zero-difference result by embedding the complete reference as a slide-sized image. Pixel equality and native editability are simultaneous requirements.
 - If editable PowerPoint rendering cannot reach zero difference because of an identified renderer, font, or antialiasing limitation, keep the task open or report the exact blocker and residual metrics. Do not silently relax the gate.
 - In Route B, never start PPTX reconstruction until the user explicitly approves the displayed full-page blueprint or blueprints.
 - After approval, do not reinterpret, improve, simplify, or regenerate the layout. Treat the frozen blueprint and content lock as the only design specification.
-- ImageGen output defines composition and visual language, not factual truth. Reconstruct every word, number, table value, label, and source from the approved content lock rather than trusting rasterized ImageGen text.
+- Generated imagery defines composition and visual language, not factual truth. Reconstruct every word, number, table value, label, and source from the approved content lock rather than trusting rasterized generated text.
 
 ## Workflow
 
@@ -49,12 +51,12 @@ Skip this step only for Route A.
 
 1. Build an exact content lock from user-provided material. Separate immutable copy/data from design choices. Do not invent facts or fill evidence gaps.
    Before freezing a newly authored Route B title, apply `references/slide-title-system.md`: use a direct topic label that tells the reader what the page covers. Put the takeaway in a subtitle, chart title, metric, or conclusion box instead of turning the page title into a sentence. If the user supplied exact title wording, preserve it unless they explicitly request title editing.
-2. If the user supplied a sufficiently specific brand guide, template, or visual reference, use it. Otherwise generate three distinct full-slide 16:9 visual-direction prototypes using the same representative content and show all three images directly in the conversation.
+2. If the user supplied a sufficiently specific brand guide, template, or visual reference, use it. Otherwise generate three distinct full-slide 16:9 visual-direction prototypes using the same representative content and show all three images directly in the conversation. Use the selected runtime adapter's blueprint method; do not assume a named image-generation tool exists.
 3. Stop for user selection or revision. Do not generate the final deck or PPTX yet.
 4. Lock the chosen visual system: canvas, grid, surface colors, typography hierarchy, icon language, chart language, margins, spacing rhythm, page furniture, and target density. Run a native-feasibility review before approval: classify every P0/P1 element as `exact_native`, `native_renderer_risk`, `minimum_raster`, or `contract_conflict`. Resolve every `contract_conflict` in the blueprint stage.
    When charts or atmospheric backgrounds are useful, choose them from `references/visual-enhancement-system.md`. Keep these enhancements optional and blueprint-bound: do not apply them to Route A unless the user requested a redesign, and do not add or restyle them after blueprint approval.
-5. Generate one complete 16:9 ImageGen blueprint per slide. Generate separate images, never a contact sheet or montage. Display every blueprint directly to the user.
-6. Apply requested changes as targeted ImageGen edits while preserving all unmentioned elements. Repeat until the user explicitly approves the blueprint set.
+5. Generate one complete 16:9 blueprint per slide. Generate separate images, never a contact sheet or montage. Display every blueprint directly to the user.
+6. Apply requested changes as targeted edits with the same blueprint backend while preserving all unmentioned elements. Repeat until the user explicitly approves the blueprint set.
 7. Freeze the approved images, prompts, content locks, component inventories, editable-text regions, raster-only candidates, and SHA-256 hashes. Run `scripts/freeze_blueprint.py` to create the immutable handoff manifest.
 8. Begin reconstruction only from this frozen package. If the user later requests a design change, return to the blueprint stage, create a new version, obtain approval again, and refreeze.
 
@@ -88,7 +90,7 @@ For every 1:1, 100%, zero-difference, or pixel-level reconstruction request, rea
 
 For Route A, transcribe every visible word, number, punctuation mark, footnote, header, and label exactly as shown. Zoom or crop the source for inspection when text is small. Do not silently guess illegible copy; ask only when the source truly cannot resolve it.
 
-For Route B, use the frozen content lock as the authoritative text and data source. Use the blueprint only to determine geometry, hierarchy, wrapping intent, styling, and component relationships. ImageGen spelling or numeric artifacts must never overwrite the content lock.
+For Route B, use the frozen content lock as the authoritative text and data source. Use the blueprint only to determine geometry, hierarchy, wrapping intent, styling, and component relationships. Generated-image spelling or numeric artifacts must never overwrite the content lock.
 
 Preserve visible spaces around quotation marks, separators, Latin text, numbers, and Chinese punctuation. Compare the source string and authored string character by character before layout tuning; typography cannot compensate for missing or added characters.
 
@@ -129,9 +131,9 @@ Document every retained raster asset in `source-notes.txt` and the slide's `[Sou
 
 ### 5. Rebuild with native objects
 
-Implement the slide in a JavaScript ES module using `@oai/artifact-tool` as required by the Presentations skill.
+Implement the slide with the authoring backend frozen during runtime bootstrap. Use `@oai/artifact-tool` only when the Codex adapter and its Presentations capability select it. Use PptxGenJS for the portable path. Do not mix backends within a strict comparison run.
 
-Set `typeface` explicitly for every shared text style. Do not rely only on `fontFamily` or an application default. Set text-box insets explicitly; default PowerPoint/artifact-tool insets can shift visible glyphs by roughly 10 pixels even when the object coordinates are correct. Use `autoFit: "none"` during fidelity reconstruction so automatic shrinking does not hide a typography mismatch.
+Set the explicit typeface or font face supported by the selected backend for every shared text style. Do not rely on an application default. Set text-box insets explicitly; backend defaults can shift visible glyphs even when object coordinates are correct. Disable automatic shrinking during fidelity reconstruction so it cannot hide a typography mismatch.
 
 Use this priority order:
 
@@ -149,7 +151,7 @@ Do not approximate an arbitrary fixed curve with PowerPoint's automatically rout
 
 ### 6. Preview and correct
 
-Export a preview PNG from artifact-tool and inspect it at full-slide size. Compare it with the reference for:
+Export a preview PNG through the selected adapter and inspect it at full-slide size. Compare it with the reference for:
 
 - unexpected text wrapping;
 - font substitution;
@@ -172,7 +174,7 @@ Replace unstable emoji with native shapes, plain text symbols, or isolated icon 
 
 ### 7. Validate the actual PPTX
 
-Render the exported PPTX with the Presentations skill's rendering tool, inspect the rendered slide individually, and run the slide overflow test. Fix all unintended clipping, overlap, wrapping, or displacement before delivery.
+Render the exported PPTX with the frozen host renderer or `scripts/render_pptx.py`, inspect every slide individually, and run the adapter's overflow test. Fix all unintended clipping, overlap, wrapping, or displacement before delivery.
 
 Repeat the matte comparison against the actual PPTX render, not only the artifact preview. Office/LibreOffice export can expose seams that were not obvious in the construction preview.
 

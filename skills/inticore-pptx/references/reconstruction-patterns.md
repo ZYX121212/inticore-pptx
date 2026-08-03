@@ -57,8 +57,8 @@ Resolve mismatches in this order:
 4. background/matte continuity, color, and line weight;
 5. icon detail and decorative polish.
 
-## Approved ImageGen blueprints
+## Approved generated blueprints
 
 Treat the approved bitmap as a geometric and stylistic specification, never as a factual source or final background. Use the frozen content lock for all editable copy and data. Preserve the blueprint's component types: do not replace a matrix with cards, a timeline with bullets, or a continuous diagram with unrelated boxes merely because the substitute is easier to author.
 
-If ImageGen rendered text incorrectly, place the correct locked text into the same intended region and match the visible line count, hierarchy, alignment, and approximate wrapping. If the correct text cannot fit without materially changing the approved layout, return to the blueprint stage instead of silently shrinking it below the intended semantic level.
+If the blueprint generator rendered text incorrectly, place the correct locked text into the same intended region and match the visible line count, hierarchy, alignment, and approximate wrapping. If the correct text cannot fit without materially changing the approved layout, return to the blueprint stage instead of silently shrinking it below the intended semantic level.
