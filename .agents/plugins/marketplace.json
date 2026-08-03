@@ -1,0 +1,21 @@
+{
+  "name": "inticore-open-source",
+  "interface": {
+    "displayName": "Inticore Open Source"
+  },
+  "plugins": [
+    {
+      "name": "inticore-pptx",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/ZYX121212/inticore-pptx.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
