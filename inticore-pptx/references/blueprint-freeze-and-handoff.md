@@ -16,6 +16,8 @@ Create one manifest containing:
 - component inventory;
 - editable text regions;
 - native table/chart/shape/connector requirements;
+- authoritative PowerPoint renderer, exact output dimensions, font environment, and dimension-proof result;
+- native-feasibility classification and renderer-proof result for every P0/P1 element;
 - permitted local raster assets and why each is necessary;
 - visual-element registry with pixel bounding boxes and tolerance priority.
 
@@ -39,9 +41,13 @@ Each registry item should contain:
   "component_id": "header",
   "bbox_px": [72, 46, 1320, 86],
   "tolerance_px": 2,
-  "rebuild_as": "native_text"
+  "rebuild_as": "native_text",
+  "native_feasibility": "exact_native",
+  "renderer_proof_path": "work/proofs/title-font.png"
 }
 ```
+
+Allowed `native_feasibility` values are `exact_native`, `native_renderer_risk`, `minimum_raster`, and `contract_conflict`. Do not freeze a package while any P0/P1 element remains `contract_conflict` or while a `native_renderer_risk` lacks a proof from the authoritative renderer.
 
 ## Reconstruction authority
 
@@ -65,6 +71,8 @@ For every allowed raster asset, record:
 - destination bounding box;
 - matte/transparency treatment;
 - editable information lost by rasterization.
+
+Also record a unique asset ID, source pixel bounding box, target slide bounding box, SHA-256, semantic owner, alpha/matte mode, and underlay fill. Reconcile this manifest with `ppt/media/` after export.
 
 If an image region contains important text, numbers, labels, chart values, table values, or borders, rebuild those items natively above or instead of the image.
 

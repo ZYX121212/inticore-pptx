@@ -23,6 +23,8 @@ Use the median RGB/hex as the region's initial PowerPoint fill. Create named con
 
 These thresholds are practical QA heuristics, not color-science guarantees.
 
+Also compare samples across the full region, not only near the intended crop. A consistent spatial trend indicates a gradient; high-frequency low-amplitude variation indicates paper/noise texture. A single solid fill cannot satisfy either pattern. Recreate a gradient natively when possible. If texture is required for strict fidelity, admit a content-free texture-only asset; it must contain no semantic slide content and must be listed separately in the asset manifest.
+
 ## 3. Measure every raster crop
 
 Run:
@@ -39,10 +41,18 @@ The script samples inset corners and edge midpoints. A passing result means ever
 4. use transparency only if the subject edge remains clean at full size;
 5. do not recolor photographic content merely to manufacture a pass.
 
+For a large decorative background scene plate, run a semantic-contamination inspection in addition to matte sampling. The plate must contain no title glyphs, labels, timeline baseline/nodes, foreground scene circles, chart marks, cards, or data. Split separate environment regions rather than using a full-slide crop. See `curves-and-scene-backgrounds.md` for the representation decision.
+
 ## 4. Check halos and gradients
 
 A crop can pass broad matte checks but still show a halo around an anti-aliased subject. Inspect at 200% or greater. If a halo appears, restore the original matte or produce a clean alpha edge. For gradients or textured paper, preserve the local source context behind the subject rather than flattening it to a single unrelated color.
 
+For monochrome line-art icons, prefer a true alpha mask derived from luminance only when the source has a clean, uniform matte. Preserve the original RGB stroke values and inspect thin anti-aliased pixels; thresholding them to opaque black/blue creates jagged edges, while leaving the old matte creates a box. Do not use automatic background removal on photographs or softly shaded product renders unless the edge survives full-size inspection.
+
+Reject any crop whose empty border contains more than one regional matte. This usually means the crop crosses a card boundary or includes neighboring layout. Split the asset or rebuild the border natively.
+
 ## 5. Verify the exported PPTX
 
 Render the actual PPTX. Recheck all crop corners and edges against adjacent PowerPoint fills. The final condition is visual continuity: no rectangular patch, white box, colored seam, or edge halo should reveal the crop boundary.
+
+Use edge probes on the authoritative render, not a resized screenshot. Inspect the four outside/inside pixel pairs around each crop and record the maximum channel delta. A visible seam remains a failure even when the broad slide similarity score improves.

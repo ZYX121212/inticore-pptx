@@ -16,6 +16,8 @@ Before ImageGen, record the exact content that must survive reconstruction:
 
 Store this as UTF-8 JSON or Markdown under the temporary build directory. Treat the user's wording and supplied facts as immutable. ImageGen is not a source of truth.
 
+Before finalizing a title that Codex authored, read and apply `slide-title-system.md`. Use a direct topic title such as `市场分析`, `用户痛点`, or `市场规模与发展趋势`. Move the page's judgment or conclusion into the subtitle, chart title, key metric, or insight box. Once the title enters the content lock, preserve it exactly.
+
 ## 2. Choose the visual-direction path
 
 If the user supplied a specific template, brand guide, or visual reference, derive one visual system from it and generate the first full-slide prototype.
@@ -33,6 +35,8 @@ Change more than color. Vary grid, hierarchy, visual weight, chart language, sur
 
 Show each prototype as a separate full-size image in the conversation. A contact sheet, file list, HTML page, URL, or text description does not satisfy the selection gate. Stop and ask the user to select or revise a direction.
 
+Before prompting ImageGen, read `visual-enhancement-system.md`. Select only the chart treatments and background-atmosphere devices that materially support the page. These are design options, not mandatory decorations. Route A remains fidelity-first: never introduce them when directly reconstructing a supplied image unless the user explicitly asks for redesign.
+
 ## 3. Lock the selected visual system
 
 Record:
@@ -45,6 +49,8 @@ Record:
 - line weights, corner radii, shadows, dividers, and spacing rhythm;
 - icon family and stroke/fill behavior;
 - chart colors, axes, labels, legends, annotations, and data emphasis;
+- chart archetype, conclusion-led title, highlight series/data point, de-emphasis treatment, direct-label strategy, and native reconstruction plan;
+- background atmosphere recipe, intensity, protected content zones, and fallback flat fill;
 - header, footer, source, page-number, and section-marker system;
 - intended information density and white-space behavior;
 - complex visual regions likely to remain as local raster assets.
@@ -64,8 +70,11 @@ Primary request: design slide <N> from the locked content below
 Target audience and purpose: <audience; decision or communication goal>
 Canvas: exact 16:9 landscape; full-bleed slide; safe margins <values>
 Locked visual system: <palette, surfaces, grid, typography character, icon and chart language>
+Chart treatment: <consulting / minimal / dark-tech / editorial infographic / big-number conclusion / waterfall / time series / comparison bars / radar / matrix; conclusion title; highlight and de-emphasis rules>
+Background atmosphere: <none or one restrained recipe; low-intensity gradient/grid/lines/glow/texture/numerals/corner accent/page rule/noise>
 Page role: <cover / argument / comparison / process / data / conclusion>
 Content hierarchy: <title, primary message, supporting modules, footnote>
+Title behavior: direct topic label; normally one line; conclusion belongs in subtitle/chart title/insight box
 Required components: <complete component list and relative importance>
 Layout geometry: <columns, rows, proportions, anchors, reading order>
 Text (verbatim): <exact locked copy, labels, numbers, units, sources>
@@ -90,7 +99,10 @@ Reject and regenerate when any of these occurs:
 - visible text is in the wrong language beyond allowed foreign terms;
 - extra claims, metrics, logos, or decorative content were invented;
 - the page has no clear editable text regions or component boundaries;
+- a newly authored page title reads like a sentence, combines several claims, duplicates the conclusion, or fails to identify the page topic directly;
 - the design relies on a single full-page illustration that would force rasterizing the final slide.
+- charts use default-office styling, excessive colors, redundant legends, meaningless gridlines, or labels detached from their data;
+- decorative background devices compete with text, charts, diagrams, or footnotes, or would require rasterizing editable content;
 
 ## 6. Revise with invariants
 
