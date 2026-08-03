@@ -1,5 +1,7 @@
 # inticore-pptx
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 [![Validate skill](https://github.com/ZYX121212/inticore-pptx/actions/workflows/validate-skill.yml/badge.svg)](https://github.com/ZYX121212/inticore-pptx/actions/workflows/validate-skill.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
