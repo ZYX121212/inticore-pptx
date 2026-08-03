@@ -1,5 +1,8 @@
 # inticore-pptx
 
+[![Validate skill](https://github.com/ZYX121212/inticore-pptx/actions/workflows/validate-skill.yml/badge.svg)](https://github.com/ZYX121212/inticore-pptx/actions/workflows/validate-skill.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Turn approved full-slide visual blueprints or supplied slide images into native, editable PowerPoint files.
 
 inticore-pptx uses a two-stage workflow:
@@ -41,13 +44,44 @@ In the downloadable file, text, cards, timelines, borders, connectors, and label
 
 ## Installation
 
-Clone the repository and copy the contained skill folder into your Codex skills directory:
+### Universal Agent Skills installer — recommended
 
-    git clone https://github.com/ZYX121212/inticore-pptx.git
-    cp -R inticore-pptx/inticore-pptx ~/.codex/skills/inticore-pptx
-    python3 -m pip install -r ~/.codex/skills/inticore-pptx/requirements.txt
+Install globally for Codex without cloning the repository:
 
-Restart Codex after installation.
+```bash
+npx skills add ZYX121212/inticore-pptx -g -a codex -y
+```
+
+The repository follows the open Agent Skills layout, so the same installer can target other supported agents by changing `-a codex`.
+
+### Built-in Codex Skill Installer
+
+Paste this into a Codex task:
+
+```text
+$skill-installer install https://github.com/ZYX121212/inticore-pptx/tree/main/skills/inticore-pptx
+```
+
+### Codex Plugin marketplace
+
+Add the repository as a marketplace and install the packaged plugin:
+
+```bash
+codex plugin marketplace add ZYX121212/inticore-pptx
+codex plugin add inticore-pptx@inticore-open-source
+```
+
+Start a new Codex task after installation so the bundled Skill is loaded.
+
+### Manual fallback
+
+Manual cloning remains available for contributors:
+
+```bash
+git clone https://github.com/ZYX121212/inticore-pptx.git
+```
+
+The optional helper scripts require Pillow. If the active Python environment does not provide it, run `python3 -m pip install Pillow`.
 
 ## Usage
 
@@ -61,11 +95,18 @@ The skill expects the companion Presentations capability and ImageGen capability
 
 ## Repository layout
 
-    inticore-pptx/
-    ├── SKILL.md
-    ├── agents/
-    ├── references/
-    └── scripts/
+```text
+inticore-pptx/
+├── .codex-plugin/plugin.json
+├── .agents/plugins/marketplace.json
+├── skills/
+│   └── inticore-pptx/
+│       ├── SKILL.md
+│       ├── agents/
+│       ├── references/
+│       └── scripts/
+└── examples/
+```
 
 ## License
 

@@ -23,16 +23,17 @@ jobs:
           python-version: "3.12"
 
       - name: Install runtime dependencies
-        run: python -m pip install --disable-pip-version-check -r inticore-pptx/requirements.txt PyYAML
+        run: python -m pip install --disable-pip-version-check -r skills/inticore-pptx/requirements.txt PyYAML
 
       - name: Validate skill structure and scripts
         run: |
           python - <<'PY'
           from pathlib import Path
+          import json
           import py_compile
           import yaml
 
-          root = Path("inticore-pptx")
+          root = Path("skills/inticore-pptx")
           skill = root / "SKILL.md"
           text = skill.read_text(encoding="utf-8")
           if not text.startswith("---\n"):
@@ -57,12 +58,24 @@ jobs:
 
           for script in sorted((root / "scripts").glob("*.py")):
               py_compile.compile(str(script), doraise=True)
-          print("Skill structure and Python scripts are valid")
+
+          plugin = json.loads(Path(".codex-plugin/plugin.json").read_text(encoding="utf-8"))
+          if plugin.get("name") != "inticore-pptx" or plugin.get("skills") != "./skills/":
+              raise SystemExit("plugin manifest does not expose the expected skill directory")
+
+          marketplace = json.loads(
+              Path(".agents/plugins/marketplace.json").read_text(encoding="utf-8")
+          )
+          entries = marketplace.get("plugins", [])
+          if not any(entry.get("name") == "inticore-pptx" for entry in entries):
+              raise SystemExit("marketplace is missing inticore-pptx")
+
+          print("Skill, plugin manifest, marketplace, and Python scripts are valid")
           PY
 
       - name: Reject upstream project references
         run: |
-          if grep -RniE 'cyberppt|cyber.?skill' inticore-pptx; then
+          if grep -RniE 'cyberppt|cyber.?skill' skills/inticore-pptx; then
             echo "Forbidden upstream project reference found"
             exit 1
           fi

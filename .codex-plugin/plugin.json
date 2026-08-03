@@ -1,0 +1,36 @@
+{
+  "name": "inticore-pptx",
+  "version": "1.0.0",
+  "description": "Create visual slide blueprints and reconstruct approved images as native editable PowerPoint files with strict render-and-diff QA.",
+  "author": {
+    "name": "ZYX121212",
+    "url": "https://github.com/ZYX121212"
+  },
+  "homepage": "https://github.com/ZYX121212/inticore-pptx",
+  "repository": "https://github.com/ZYX121212/inticore-pptx",
+  "license": "MIT",
+  "keywords": [
+    "powerpoint",
+    "pptx",
+    "presentation",
+    "image-to-pptx",
+    "editable-slides",
+    "pixel-perfect"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Inticore PPTX",
+    "shortDescription": "Turn visual blueprints or slide images into editable PPTX files.",
+    "longDescription": "Generate user-approved slide blueprints or accept supplied images, then reconstruct them with native PowerPoint text, shapes, charts, timelines, and minimum semantic image assets. Validate the exported PPTX through actual rendering and strict per-slide pixel comparison.",
+    "developerName": "ZYX121212",
+    "category": "Productivity",
+    "capabilities": [
+      "Presentation design",
+      "Editable PowerPoint reconstruction",
+      "Pixel-difference QA"
+    ],
+    "websiteURL": "https://github.com/ZYX121212/inticore-pptx",
+    "brandColor": "#073B78",
+    "defaultPrompt": "Use Inticore PPTX to create or reconstruct this presentation as a native editable PPTX."
+  }
+}
