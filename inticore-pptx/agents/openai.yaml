@@ -1,4 +1,4 @@
 interface:
   display_name: "Inticore PPTX"
-  short_description: "先生成并确认视觉蓝图，再1:1重建为原生可编辑PPTX"
-  default_prompt: "Use $inticore-pptx to create and approve full-slide ImageGen blueprints, freeze them, and rebuild them as native editable PPTX slides."
+  short_description: "视觉蓝图或图片严格像素比对，重建为原生可编辑PPTX"
+  default_prompt: "Use $inticore-pptx to freeze the approved slide reference, reconstruct it with native editable PowerPoint objects, and iterate against the actual PPTX render until the strict per-slide pixel comparison passes."

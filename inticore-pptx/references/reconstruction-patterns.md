@@ -9,9 +9,12 @@
 | Borders, separators, axes | Native lines |
 | Cards, badges, stages, arrows | Native shapes |
 | Timeline and process flow | Native connectors first, then nodes and labels |
+| Relationship curve attached to nodes | Native curved connector |
+| Fixed trajectory, bracket, boundary, or arbitrary open curve | Native custom path with dense editable line segments |
 | Donut/bar/line chart with readable data | Native chart |
 | Simple line icon | Native shape or stable monochrome symbol |
 | Photo, product render, detailed portrait | Tightly cropped independent image |
+| Complex, faint, content-free room/environment line art | Minimum background scene plate or native custom paths |
 | Full slide reference | Never embed |
 
 ## Dense tables
@@ -35,6 +38,14 @@ Prefer simple native outlines or stable monochrome characters. Avoid emoji becau
 ## Charts and numeric graphics
 
 Use native charts when categories and values are readable. When the reference is a highly styled infographic rather than a conventional chart, rebuild bars, labels, axes, legends, and annotations as separate native objects. Preserve the displayed values exactly.
+
+For approved Route B chart designs, follow `visual-enhancement-system.md`. Preserve the approved conclusion-led title, highlight/de-emphasis hierarchy, direct labels, palette size, and chart archetype. Prefer native charts when their formatting is stable; use native shapes when exact infographic composition matters more. Never fall back to the default PowerPoint chart theme.
+
+## Background atmosphere
+
+Rebuild approved atmosphere with native fills, gradients, lines, translucent shapes, text, or page furniture whenever practical. Keep it behind all information-bearing objects and preserve the approved low intensity. Use a local raster texture only for subtle paper grain or noise that cannot be reproduced reliably, and keep it independent from text, charts, diagrams, and other editable content. Route A must reproduce only the atmosphere visible in the supplied reference.
+
+For decorative environment line art, use `curves-and-scene-backgrounds.md`. A large scene plate is allowed only when it is semantic-content-free and excludes every title, label, timeline, foreground object, chart, and data mark. Split spatially independent environments instead of retaining one full-slide background screenshot.
 
 ## Fidelity hierarchy
 
