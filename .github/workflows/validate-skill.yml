@@ -15,12 +15,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: skills/inticore-pptx/package-lock.json
 
       - name: Install runtime dependencies
         run: python -m pip install --disable-pip-version-check -r skills/inticore-pptx/requirements.txt PyYAML
@@ -44,17 +51,38 @@ jobs:
               raise SystemExit("unexpected skill name")
           if not metadata.get("description"):
               raise SystemExit("skill description is required")
+          if set(metadata) != {"name", "description"}:
+              raise SystemExit("SKILL.md frontmatter must contain only name and description")
+          if len(metadata["description"]) > 1024:
+              raise SystemExit("skill description exceeds 1024 characters")
 
           required = [
               root / "references" / "pixel-perfect-reconstruction.md",
               root / "references" / "curves-and-scene-backgrounds.md",
               root / "references" / "background-layer-extraction.md",
+              root / "references" / "runtime-selection.md",
+              root / "references" / "runtime-codex.md",
+              root / "references" / "runtime-workbuddy.md",
+              root / "references" / "runtime-claude-code.md",
+              root / "references" / "runtime-portable.md",
               root / "scripts" / "compare_slide_pixels.py",
               root / "scripts" / "extract_content_free_texture.py",
+              root / "scripts" / "detect_runtime.py",
+              root / "scripts" / "render_pptx.py",
+              root / "scripts" / "build_skill_package.py",
+              root / "scripts" / "smoke_portable.mjs",
+              root / "package.json",
+              root / "package-lock.json",
           ]
           missing = [str(path) for path in required if not path.is_file()]
           if missing:
               raise SystemExit(f"missing required resources: {missing}")
+
+          import re
+          links = re.findall(r"\]\((references/[^)]+)\)", text)
+          broken = [link for link in links if not (root / link).is_file()]
+          if broken:
+              raise SystemExit(f"broken SKILL.md references: {broken}")
 
           for script in sorted((root / "scripts").glob("*.py")):
               py_compile.compile(str(script), doraise=True)
@@ -72,6 +100,42 @@ jobs:
 
           print("Skill, plugin manifest, marketplace, and Python scripts are valid")
           PY
+
+      - name: Test portable authoring runtime
+        working-directory: skills/inticore-pptx
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/smoke_portable.mjs "${RUNNER_TEMP}/portable-smoke.pptx"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import zipfile
+
+          path = Path(os.environ["RUNNER_TEMP"]) / "portable-smoke.pptx"
+          if not path.is_file():
+              raise SystemExit("portable smoke deck was not created")
+          with zipfile.ZipFile(path) as archive:
+              names = set(archive.namelist())
+          required = {"ppt/presentation.xml", "ppt/slides/slide1.xml"}
+          missing = required - names
+          if missing:
+              raise SystemExit(f"portable smoke deck is missing: {sorted(missing)}")
+          print("Portable PptxGenJS smoke deck is valid")
+          PY
+
+      - name: Build portable Skill package
+        run: |
+          mkdir -p dist
+          python skills/inticore-pptx/scripts/build_skill_package.py \
+            skills/inticore-pptx \
+            dist/inticore-pptx-agent-skill.zip
+          unzip -t dist/inticore-pptx-agent-skill.zip
+
+      - name: Upload portable Skill package
+        uses: actions/upload-artifact@v4
+        with:
+          name: inticore-pptx-agent-skill
+          path: dist/inticore-pptx-agent-skill.zip
 
       - name: Reject upstream project references
         run: |

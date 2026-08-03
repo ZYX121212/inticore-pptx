@@ -7,6 +7,8 @@
 
 Turn approved full-slide visual blueprints or supplied slide images into native, editable PowerPoint files.
 
+The core workflow is runtime-independent. Codex keeps its native Presentations and ImageGen path; Claude Code, WorkBuddy, Cursor, Gemini CLI, OpenCode, and other filesystem-based agents can use host capabilities or the bundled portable PptxGenJS and LibreOffice fallback.
+
 inticore-pptx uses a two-stage workflow:
 
 1. Generate and approve full-slide visual blueprints when the user starts from content.
@@ -23,6 +25,9 @@ Raster images are retained only for photographs or complex illustrations. They m
 - Background and crop-matte matching
 - Minimum-semantic-unit raster asset policy
 - Actual PPTX rendering and overflow validation
+- Runtime adapters for Codex, Claude Code, and Tencent WorkBuddy
+- Portable PptxGenJS authoring and LibreOffice/Poppler rendering fallback
+- Deterministic Skill ZIP packaging for SkillHub and manual import
 
 ## Example
 
@@ -54,7 +59,30 @@ Install globally for Codex without cloning the repository:
 npx skills add ZYX121212/inticore-pptx -g -a codex -y
 ```
 
-The repository follows the open Agent Skills layout, so the same installer can target other supported agents by changing `-a codex`.
+Install for another supported agent by changing the target:
+
+```bash
+npx skills add ZYX121212/inticore-pptx -g -a claude-code -y
+npx skills add ZYX121212/inticore-pptx -g -a cursor -y
+npx skills add ZYX121212/inticore-pptx -g -a gemini -y
+npx skills add ZYX121212/inticore-pptx -g -a opencode -y
+```
+
+Use `-a '*'` to install for every agent detected by the installer.
+
+### Tencent WorkBuddy
+
+The portable package is compatible with WorkBuddy's filesystem-based Skill runtime. Until the public Tencent SkillHub listing is approved, import the Skill directory from GitHub or upload the ZIP produced by the `Validate skill` workflow:
+
+```text
+https://github.com/ZYX121212/inticore-pptx/tree/main/skills/inticore-pptx
+```
+
+After the SkillHub listing is live, installation will be:
+
+```bash
+skillhub install inticore-pptx --dir ~/.workbuddy/skills/
+```
 
 ### Built-in Codex Skill Installer
 
@@ -83,7 +111,7 @@ Manual cloning remains available for contributors:
 git clone https://github.com/ZYX121212/inticore-pptx.git
 ```
 
-The optional helper scripts require Pillow. If the active Python environment does not provide it, run `python3 -m pip install Pillow`.
+The helper scripts list their Python dependencies in `skills/inticore-pptx/requirements.txt`. Portable JavaScript authoring uses the pinned `skills/inticore-pptx/package-lock.json`.
 
 ## Usage
 
@@ -93,7 +121,7 @@ Examples:
 
     Use $inticore-pptx to design slide blueprints from this content. Show me the images first, then create the editable PPTX after I approve them.
 
-The skill expects the companion Presentations capability and ImageGen capability to be available in the Codex environment.
+The Skill detects the active runtime before authoring. A host presentation or image capability is preferred when available; otherwise it uses the documented portable fallback. Pixel-perfect acceptance always requires an actual-PPTX renderer.
 
 ## Repository layout
 
@@ -105,6 +133,7 @@ inticore-pptx/
 │   └── inticore-pptx/
 │       ├── SKILL.md
 │       ├── agents/
+│       ├── package.json
 │       ├── references/
 │       └── scripts/
 └── examples/
