@@ -66,11 +66,11 @@ $skill-installer install https://github.com/ZYX121212/inticore-pptx/tree/main/sk
 
 ### Codex Plugin marketplace
 
-Add the repository as a marketplace and install the packaged plugin:
+Add the Inticore marketplace and install the packaged plugin:
 
 ```bash
-codex plugin marketplace add ZYX121212/inticore-pptx
-codex plugin add inticore-pptx@inticore-open-source
+codex plugin marketplace add ZYX121212/inticore
+codex plugin add inticore-pptx@inticore
 ```
 
 Start a new Codex task after installation so the bundled Skill is loaded.

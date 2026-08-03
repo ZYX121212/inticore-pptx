@@ -68,11 +68,11 @@ $skill-installer install https://github.com/ZYX121212/inticore-pptx/tree/main/sk
 
 ### Codex Plugin Marketplace
 
-将本仓库添加为 Plugin Marketplace，然后安装插件：
+添加 Inticore 上级插件市场，然后安装其中的 `inticore-pptx`：
 
 ```bash
-codex plugin marketplace add ZYX121212/inticore-pptx
-codex plugin add inticore-pptx@inticore-open-source
+codex plugin marketplace add ZYX121212/inticore
+codex plugin add inticore-pptx@inticore
 ```
 
 安装完成后请新建一个 Codex 任务，使新安装的 Skill 被完整加载。
